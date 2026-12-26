@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="620" viewBox="0 0 1400 620">
+  <rect width="1400" height="620" fill="#f8fafc"/>
+  <rect x="370" y="24" width="660" height="64" rx="8" fill="#173b72"/>
+  <text x="700" y="64" textAnchor="middle" fill="#fff" font-family="Arial" font-size="30" font-weight="700">ConsultSwasthya Assessment Flow</text>
+
+  <g font-family="Arial" text-anchor="middle">
+    <rect x="50" y="210" width="220" height="120" rx="10" fill="#fff" stroke="#0f766e" stroke-width="3"/>
+    <text x="160" y="254" fill="#172033" font-size="22" font-weight="700">Structured Questions</text>
+    <text x="160" y="286" fill="#64748b" font-size="16">React.js questionnaire</text>
+
+    <rect x="350" y="210" width="220" height="120" rx="10" fill="#111827"/>
+    <text x="460" y="254" fill="#fff" font-size="22" font-weight="700">Flask API</text>
+    <text x="460" y="286" fill="#cbd5e1" font-size="16">Validate and pass data</text>
+
+    <rect x="650" y="210" width="220" height="120" rx="10" fill="#173b72"/>
+    <text x="760" y="254" fill="#fff" font-size="22" font-weight="700">ML Screening</text>
+    <text x="760" y="286" fill="#dbeafe" font-size="16">Risk classification</text>
+
+    <rect x="950" y="210" width="220" height="120" rx="10" fill="#fff" stroke="#2563eb" stroke-width="3"/>
+    <text x="1060" y="254" fill="#172033" font-size="22" font-weight="700">MongoDB</text>
+    <text x="1060" y="286" fill="#64748b" font-size="16">Store assessment records</text>
+
+    <rect x="1180" y="210" width="170" height="120" rx="10" fill="#e2e8f0"/>
+    <text x="1265" y="254" fill="#172033" font-size="22" font-weight="700">Support</text>
+    <text x="1265" y="286" fill="#64748b" font-size="16">Resources and guidance</text>
+  </g>
+
+  <g stroke="#2563eb" stroke-width="5" marker-end="url(#arrow3)">
+    <path d="M270 270H350" fill="none"/><path d="M570 270H650" fill="none"/><path d="M870 270H950" fill="none"/><path d="M1170 270H1180" fill="none"/>
+  </g>
+
+  <rect x="430" y="430" width="540" height="115" rx="8" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="700" y="470" text-anchor="middle" fill="#172033" font-family="Arial" font-size="20" font-weight="700">Responsible screening experience</text>
+  <text x="700" y="508" text-anchor="middle" fill="#64748b" font-family="Arial" font-size="16">Risk indication only • Not a diagnosis • Personalized support recommendations</text>
+
+  <defs><marker id="arrow3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/></marker></defs>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="620" viewBox="0 0 1400 620">
+  <rect width="1400" height="620" fill="#f8fafc"/>
+  <rect x="370" y="24" width="660" height="64" rx="8" fill="#173b72"/>
+  <text x="700" y="64" textAnchor="middle" fill="#fff" font-family="Arial" font-size="30" font-weight="700">Command Alert System Workflow</text>
+
+  <g font-family="Arial" text-anchor="middle">
+    <rect x="40" y="210" width="210" height="120" rx="10" fill="#111827"/>
+    <text x="145" y="254" fill="#fff" font-size="22" font-weight="700">Shell Command</text>
+    <text x="145" y="286" fill="#cbd5e1" font-size="16">Run from Linux CLI</text>
+
+    <rect x="360" y="210" width="210" height="120" rx="10" fill="#fff" stroke="#2563eb" stroke-width="3"/>
+    <text x="465" y="254" fill="#172033" font-size="22" font-weight="700">Failure Detection</text>
+    <text x="465" y="286" fill="#64748b" font-size="16">Exit code and stderr</text>
+
+    <rect x="680" y="210" width="210" height="120" rx="10" fill="#172033"/>
+    <text x="785" y="254" fill="#fff" font-size="22" font-weight="700">Correction Engine</text>
+    <text x="785" y="286" fill="#cbd5e1" font-size="16">AWK fuzzy matching</text>
+
+    <rect x="1000" y="210" width="210" height="120" rx="10" fill="#173b72"/>
+    <text x="1105" y="254" fill="#fff" font-size="22" font-weight="700">Safe Action</text>
+    <text x="1105" y="286" fill="#dbeafe" font-size="16">Confirm or decline</text>
+
+    <rect x="1260" y="210" width="100" height="120" rx="10" fill="#e2e8f0"/>
+    <text x="1310" y="254" fill="#172033" font-size="20" font-weight="700">Logs</text>
+  </g>
+
+  <g stroke="#2563eb" stroke-width="5" marker-end="url(#arrow)">
+    <path d="M250 270H360" fill="none"/><path d="M570 270H680" fill="none"/><path d="M890 270H1000" fill="none"/><path d="M1210 270H1260" fill="none"/>
+  </g>
+
+  <rect x="360" y="430" width="850" height="115" rx="8" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="785" y="470" text-anchor="middle" fill="#172033" font-family="Arial" font-size="20" font-weight="700">Persistent troubleshooting data</text>
+  <g fill="#64748b" font-family="Arial" font-size="16" text-anchor="middle">
+    <text x="520" y="510">Timestamp</text><text x="700" y="510">Exit code</text><text x="880" y="510">Command statistics</text><text x="1060" y="510">Error dashboard</text>
+  </g>
+  <path d="M1310 330V470H1210" stroke="#ef6c35" stroke-width="4" stroke-dasharray="8 7" fill="none"/>
+
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#2563eb"/></marker></defs>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620">
+  <rect width="1200" height="620" fill="#08111f"/>
+  <rect x="310" y="25" width="580" height="64" rx="8" fill="#173b72"/>
+  <text x="600" y="67" text-anchor="middle" fill="#fff" font-family="Arial" font-size="30" font-weight="700">TraceChain Benefits</text>
+
+  <g font-family="Arial">
+    <rect x="70" y="140" width="1060" height="62" rx="6" fill="#dfe8f5"/>
+    <text x="120" y="179" fill="#173b72" font-size="19" font-weight="700">Component</text>
+    <text x="650" y="179" fill="#173b72" font-size="19" font-weight="700">Role in the Supply Chain</text>
+
+    <g fill="#f8fafc">
+      <rect x="70" y="202" width="1060" height="74" rx="5" fill="#172033"/>
+      <rect x="70" y="276" width="1060" height="74" rx="5" fill="#111827"/>
+      <rect x="70" y="350" width="1060" height="74" rx="5" fill="#172033"/>
+      <rect x="70" y="424" width="1060" height="74" rx="5" fill="#111827"/>
+    </g>
+
+    <g fill="#e2e8f0" font-size="18">
+      <text x="120" y="247" font-weight="700">Python IoT</text><text x="650" y="247">Real-time temperature, humidity, motion and GPS tracking</text>
+      <text x="120" y="321" font-weight="700">Backend API</text><text x="650" y="321">Translates sensor data into blockchain transactions</text>
+      <text x="120" y="395" font-weight="700">Hyperledger Fabric</text><text x="650" y="395">Immutable and permissioned delivery records</text>
+      <text x="120" y="469" font-weight="700">Smart contracts</text><text x="650" y="469">Enforce shipment rules and delivery certificates</text>
+    </g>
+
+    <g fill="#94a3b8" font-size="16">
+      <text x="600" y="552" text-anchor="middle">Trust, transparency and safe vaccine delivery from manufacturer to hospital</text>
+    </g>
+  </g>
+</svg>
