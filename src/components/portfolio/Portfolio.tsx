@@ -21,22 +21,26 @@ import { portfolio, type Project } from "@/data/portfolio";
 import { ObservabilityGraph } from "./ObservabilityGraph";
 
 const navigation = [
+  { label: "About", id: "work" },
   { label: "Projects", id: "projects" },
   { label: "Experience", id: "experience" },
-  { label: "Systems", id: "systems" },
-  { label: "Stack", id: "stack" },
+  { label: "Learning", id: "systems" },
+  { label: "Skills", id: "stack" },
   { label: "Contact", id: "contact" },
 ];
 function SectionHeading({
+  kicker,
   title,
   description,
 }: {
+  kicker: string;
   title: string;
   description?: string;
 }) {
   return (
     <div className="section-heading">
       <div>
+        <span className="section-kicker">{kicker}</span>
         <h2>{title}</h2>
       </div>
       {description && <p>{description}</p>}
@@ -296,11 +300,9 @@ export default function Portfolio() {
         <div className="container header-inner">
           <a href="#main" className="wordmark" aria-label="Vaishnavi Lande home">
             <span className="brand-symbol">
-              <Terminal size={18} />
+              VL
             </span>
-            <span>
-              vaishnavi<span className="text-primary">.</span>
-            </span>
+            <span>Vaishnavi Lande</span>
           </a>
           <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Main navigation">
             {navigation.map((item) => (
@@ -336,12 +338,10 @@ export default function Portfolio() {
               transition={{ duration: 0.4 }}
             >
               <div className="eyebrow">
-                <span className="live-dot" /> MONITORING / INCIDENT RESPONSE / RELIABILITY
+                <span className="live-dot" /> SITE RELIABILITY ENGINEER · MUMBAI, INDIA
               </div>
-              <h1>
-                Vaishnavi
-                <br />
-                Lande<span className="text-primary">.</span>
+              <h1 className="hero-heading">
+                {portfolio.name}
               </h1>
               <p className="hero-title">{portfolio.title}</p>
               <p className="hero-subtitle">{portfolio.subtitle}</p>
@@ -377,9 +377,28 @@ export default function Portfolio() {
             </span>
           </div>
         </section>
-        <section id="work" className="section work-section">
+        <section id="work" className="section work-section profile-section">
           <div className="container">
-            <SectionHeading title="What I Work On" />
+            <SectionHeading kicker="PROFILE" title="About Me" description={portfolio.subtitle} />
+            <div className="profile-overview">
+              <p className="profile-summary">{portfolio.summary}</p>
+              <div className="profile-facts">
+                <div>
+                  <span>CURRENT ROLE</span>
+                  <strong>{portfolio.title}</strong>
+                  <small>{portfolio.current}</small>
+                </div>
+                <div>
+                  <span>EDUCATION</span>
+                  <strong>{portfolio.education.degree}</strong>
+                  <small>{portfolio.education.school}</small>
+                </div>
+              </div>
+            </div>
+            <div className="focus-heading">
+              <span className="section-kicker">AREAS OF FOCUS</span>
+              <h3>What I Work On</h3>
+            </div>
             <div className="work-grid">
               {portfolio.work.map((item, i) => {
                 const Icon = [ShieldCheck, Radio, Terminal][i] ?? Terminal;
@@ -397,6 +416,7 @@ export default function Portfolio() {
         <section id="projects" className="section">
           <div className="container">
             <SectionHeading
+              kicker="SELECTED WORK"
               title="Selected Projects"
               description="Practical problems. Thoughtful implementations."
             />
@@ -438,7 +458,7 @@ export default function Portfolio() {
         </section>
         <section id="experience" className="section section-alternate">
           <div className="container">
-            <SectionHeading title="Experience & Credentials" />
+            <SectionHeading kicker="CAREER" title="Experience & Credentials" />
             <div className="experience-layout">
               <div className="timeline">
                 {portfolio.experience.map((item) => (
@@ -460,21 +480,24 @@ export default function Portfolio() {
                 ))}
               </div>
               <aside className="credentials">
-                <div className="credential-group">
-                  <h3 className="eyebrow">PROFESSIONAL SUMMARY</h3>
-                  <p>{portfolio.summary}</p>
-                </div>
-                <div className="credential-group">
+                <div className="credential-group education-group">
                   <h3 className="eyebrow">EDUCATION</h3>
-                  <h4>{portfolio.education.degree}</h4>
-                  <p>{portfolio.education.school}</p>
-                  <span className="mono">{portfolio.education.date} · {portfolio.education.detail}</span>
-                  <p className="coursework">{portfolio.education.coursework}</p>
-                </div>
-                <div className="credential-group">
-                  <h3 className="eyebrow">HSC</h3>
-                  <h4>{portfolio.higherSecondary.school}</h4>
-                  <span className="mono">{portfolio.higherSecondary.date}</span>
+                  <article className="education-entry">
+                    <span className="education-level">UNDERGRADUATE</span>
+                    <h4>{portfolio.education.degree}</h4>
+                    <p>{portfolio.education.school}</p>
+                    <span className="mono">
+                      {portfolio.education.date} · {portfolio.education.detail}
+                    </span>
+                    <p className="coursework">{portfolio.education.coursework}</p>
+                  </article>
+                  <article className="education-entry">
+                    <span className="education-level">HIGHER SECONDARY</span>
+                    <h4>{portfolio.higherSecondary.degree}</h4>
+                    <p>{portfolio.higherSecondary.school}</p>
+                    <span className="education-score">{portfolio.higherSecondary.score}</span>
+                    <p className="coursework">{portfolio.higherSecondary.coursework}</p>
+                  </article>
                 </div>
                 <div className="credential-group">
                   <h3 className="eyebrow">LEADERSHIP & ADDITIONAL</h3>
@@ -487,16 +510,19 @@ export default function Portfolio() {
               <h3>Licenses & Certifications</h3>
               <span className="mono">{portfolio.certifications.length} CREDENTIALS</span>
             </div>
-            <div className="credential-grid">
+            <div className="certification-columns">
               {portfolio.certifications.map((certification) => (
-                <article className="certification-card" key={certification.title}>
-                  <div className="certification-mark"><Check size={15} /></div>
-                  <div className="certification-content">
-                    <span className="certification-issuer">{certification.issuer}</span>
+                <article className="certification-row" key={certification.title}>
+                  <div className="certification-row-main">
+                    <div className="certification-row-meta">
+                      <span className="certification-issuer">{certification.issuer}</span>
+                      <span className="mono">{certification.date}</span>
+                    </div>
                     <h4>{certification.title}</h4>
-                    <p className="mono">{certification.date}</p>
                     {"credentialId" in certification && certification.credentialId && (
-                      <p className="credential-id">Credential ID {certification.credentialId}</p>
+                      <p className="credential-id">
+                        Credential ID {certification.credentialId}
+                      </p>
                     )}
                   </div>
                   {certification.credentialUrl && (
@@ -515,9 +541,56 @@ export default function Portfolio() {
             </div>
           </div>
         </section>
+        <section id="stack" className="section section-alternate">
+          <div className="container">
+            <SectionHeading
+              kicker="TOOLS AND METHODS"
+              title="My Tech Stack"
+              description="Tools I work with. Areas I’m growing into."
+            />
+            <div className="stack-legend">
+              <span>
+                <i className="working-marker" /> Working
+              </span>
+              <span>
+                <i className="exploring-marker" /> Exploring
+              </span>
+            </div>
+            <div className="stack-list">
+              {portfolio.stack.map((layer) => (
+                <article className="stack-row" key={layer.layer}>
+                  <h3 className="stack-row-title">{layer.layer}</h3>
+                  <div className="stack-row-skills">
+                    {layer.working.length > 0 && (
+                      <div className="stack-level">
+                        <span className="stack-level-label mono">WORKING</span>
+                        <div className="stack-tools">
+                          {layer.working.map((tool) => (
+                            <span className="stack-tool" key={tool}>{tool}</span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                    {layer.exploring.length > 0 && (
+                      <div className="stack-level stack-level-exploring">
+                        <span className="stack-level-label mono">EXPLORING</span>
+                        <div className="stack-tools">
+                          {layer.exploring.map((tool) => (
+                            <span className="stack-tool exploring-tool" key={tool}>{tool}</span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
         <section id="systems" className="section">
           <div className="container">
             <SectionHeading
+              kicker="LEARNING JOURNAL"
               title="Learning Through Systems"
               description="Notes from practice, curiosity and continuous learning."
             />
@@ -556,56 +629,9 @@ export default function Portfolio() {
             </div>
           </div>
         </section>
-        <section id="stack" className="section section-alternate">
-          <div className="container">
-            <SectionHeading
-              title="My Tech Stack"
-              description="Tools I work with. Areas I’m growing into."
-            />
-            <div className="stack-legend">
-              <span>
-                <i className="working-marker" /> Working
-              </span>
-              <span>
-                <i className="exploring-marker" /> Exploring
-              </span>
-            </div>
-            <div className="stack-grid">
-              {portfolio.stack.map((layer) => (
-                <article className="stack-card" key={layer.layer}>
-                  <div className="stack-card-header">
-                    <h3>{layer.layer}</h3>
-                  </div>
-                  <div className="stack-card-body">
-                    {layer.working.length > 0 && (
-                      <div className="stack-level">
-                        <span className="stack-level-label mono">WORKING</span>
-                        <div className="stack-tools">
-                          {layer.working.map((tool) => (
-                            <span className="stack-tool" key={tool}>{tool}</span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                    {layer.exploring.length > 0 && (
-                      <div className="stack-level stack-level-exploring">
-                        <span className="stack-level-label mono">EXPLORING</span>
-                        <div className="stack-tools">
-                          {layer.exploring.map((tool) => (
-                            <span className="stack-tool exploring-tool" key={tool}>{tool}</span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
         <section id="contact" className="section contact-section">
           <div className="container">
-            <span className="eyebrow">CONTACT</span>
+            <span className="eyebrow contact-kicker">GET IN TOUCH</span>
             <div className="contact-layout">
               <div>
                 <h2>

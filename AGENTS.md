@@ -32,6 +32,6 @@ use the editor.
 ## Portfolio architecture
 - Keep all identity, career, project and editorial copy in `src/data/portfolio.ts`; presentation components consume it so content changes stay independent of layout.
 - Keep the portfolio as one long index page with section anchors, as explicitly requested; project details use accessible Radix dialogs and systems notes use disclosure buttons.
-- Lazy-load only the R3F graph after browser capability and visibility checks; preserve server-rendered text and a deterministic SVG fallback for reduced motion, small screens and low-power devices.
-- Use semantic CSS tokens for all UI and graph colors; resolve graph tokens through browser color parsing so the visualization follows the design system.
+- Keep the hero visualization as a responsive 2D SRE telemetry console with clearly marked illustrative data; respect reduced-motion preferences and do not add a 3D globe.
+- Use semantic CSS tokens for all UI and visualization colors so the console follows the light design system.
 - Leave unavailable contact and resume values null and disable unavailable actions; do not invent contact URLs, files, repositories or project implementation details.

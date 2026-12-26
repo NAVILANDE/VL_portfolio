@@ -156,7 +156,8 @@ export const portfolio = {
   higherSecondary: {
     degree: "HSC",
     school: "R. R. Lahoti Science College, Morshi",
-    date: "95%",
+    score: "95%",
+    coursework: "Physics, Chemistry, Biology and Mathematics.",
   },
   leadership:
     "Convenor — Prajwalan 2024, leading departmental coordination and execution of technical events. Recognized in national-level technical competitions.",
